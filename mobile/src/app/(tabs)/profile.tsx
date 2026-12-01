@@ -1,63 +1,61 @@
 import { router, type Href } from 'expo-router'
-import { Button, Spinner, Text, YStack } from 'tamagui'
+import { ScrollView } from 'react-native'
+import { Separator, Spinner, YStack } from 'tamagui'
 
 import { useAuth, useLogout } from '@/features/auth/hooks'
+import { MenuGroup, MenuRow } from '@/features/auth/components/MenuRow'
+import { GuestCard, ProfileCard } from '@/features/auth/components/ProfileCard'
+import { useHistory } from '@/features/bookmarks/history'
+import { useBookmarks } from '@/features/bookmarks/hooks'
 import { ScreenHeader } from '@/features/news/components/ScreenHeader'
+import { useSettings } from '@/features/settings/settings-store'
 
-const PRIMARY = '#0090FF'
+const THEME_LABELS = { system: 'Theo máy', light: 'Sáng', dark: 'Tối' } as const
 
-// Màn hình #12 Cá nhân. Bản đầy đủ (lịch sử đọc, cài đặt) làm ở bước B9
+// Màn hình #12 Cá nhân: tài khoản, bài đã lưu, lịch sử đọc, cài đặt, đăng xuất
 export default function ProfileScreen() {
   const { user, isLoading } = useAuth()
   const logout = useLogout()
+  const bookmarks = useBookmarks()
+  const history = useHistory()
+  const settings = useSettings()
 
   return (
     <YStack flex={1} bg="background">
       <ScreenHeader title="Cá nhân" />
-      <YStack p="4" gap="4" w="100%" maxW={480} self="center">
-        {isLoading ? (
-          <Spinner />
-        ) : user ? (
-          <>
-            <YStack items="center" gap="2" py="4">
-              <YStack w="20" h="20" rounded="full" items="center" justify="center" style={{ backgroundColor: PRIMARY }}>
-                <Text fontSize="3xl" fontWeight="700" color="white">
-                  {user.name.charAt(0).toUpperCase()}
-                </Text>
-              </YStack>
-              <Text fontSize="xl" fontWeight="700">
-                {user.name}
-              </Text>
-              <Text color="color-11">{user.email}</Text>
-            </YStack>
-            <Button variant="outlined" onPress={logout}>
-              Đăng xuất
-            </Button>
-          </>
-        ) : (
-          <>
-            <YStack items="center" gap="2" py="4">
-              <Text fontSize="5xl">👤</Text>
-              <Text text="center" color="color-11">
-                Đăng nhập để lưu bài viết và xem lại trên mọi thiết bị.
-              </Text>
-            </YStack>
-            <Button color="white" style={{ backgroundColor: PRIMARY }} onPress={() => router.push('/login' as Href)}>
-              Đăng nhập
-            </Button>
-            <Button variant="outlined" onPress={() => router.push('/register' as Href)}>
-              Tạo tài khoản
-            </Button>
-          </>
+      <ScrollView contentContainerStyle={{ padding: 16, gap: 20, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+        {isLoading ? <Spinner my="4" /> : user ? <ProfileCard user={user} /> : <GuestCard />}
+
+        <MenuGroup>
+          <MenuRow
+            icon="🔖"
+            label="Bài đã lưu"
+            // Chưa đăng nhập thì không có số, bấm vào tab Đã lưu sẽ thấy lời mời đăng nhập
+            value={user && bookmarks.data ? `${bookmarks.data.length} bài` : undefined}
+            onPress={() => router.push('/bookmarks' as Href)}
+          />
+          <Separator />
+          <MenuRow
+            icon="🕘"
+            label="Lịch sử đọc"
+            value={history.data ? `${history.data.length} bài` : undefined}
+            onPress={() => router.push('/history' as Href)}
+          />
+          <Separator />
+          <MenuRow
+            icon="⚙️"
+            label="Cài đặt"
+            value={THEME_LABELS[settings.theme]}
+            onPress={() => router.push('/settings' as Href)}
+          />
+        </MenuGroup>
+
+        {user && (
+          <MenuGroup>
+            <MenuRow icon="🚪" label="Đăng xuất" color="red" onPress={logout} />
+          </MenuGroup>
         )}
-        {/* Lịch sử lưu trên máy nên xem được cả khi chưa đăng nhập */}
-        <Button variant="outlined" onPress={() => router.push('/history' as Href)}>
-          🕘 Lịch sử đọc
-        </Button>
-        <Button variant="outlined" onPress={() => router.push('/settings' as Href)}>
-          ⚙️ Cài đặt
-        </Button>
-      </YStack>
+      </ScrollView>
     </YStack>
   )
 }
