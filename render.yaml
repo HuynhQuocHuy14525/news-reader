@@ -19,3 +19,7 @@ services:
       # Khóa ký token đăng nhập của phần B: Render tự tạo chuỗi ngẫu nhiên
       - key: JWT_SECRET
         generateValue: true
+      # Địa chỉ database Postgres (lưu tài khoản, bài đã lưu). Dán "Internal Database URL"
+      # của database Postgres trên Render vào đây. Thiếu thì backend lưu vào file, bị mất khi server khởi động lại
+      - key: DATABASE_URL
+        sync: false
