@@ -4,6 +4,7 @@ import { FlatList, RefreshControl } from 'react-native'
 import Animated, { FadeInDown } from 'react-native-reanimated'
 import { Separator, Spinner, YStack } from 'tamagui'
 
+import { useHistory } from '@/features/bookmarks/history'
 import type { Article, Paginated } from '@/types/article'
 
 import { NEWS_PAGE_SIZE } from '../api'
@@ -11,6 +12,7 @@ import { getErrorMessage } from '../errors'
 import { ArticleCard } from './ArticleCard'
 import { ArticleListSkeleton } from './ArticleCardSkeleton'
 import { EmptyState, ErrorState } from './ListStates'
+import { WakeUpNotice } from './WakeUpNotice'
 
 /** Các bài đầu tiên hiện lần lượt, cách nhau 50ms; từ bài thứ 8 trở đi hiện luôn để khỏi chờ lâu */
 function enterAnimation(index: number) {
@@ -44,6 +46,9 @@ export function NewsList({
   const { data, isPending, isError, error, refetch, fetchNextPage, hasNextPage, isFetchingNextPage } = query
   // Tự giữ trạng thái kéo làm mới, vì isRefetching cũng bật khi app tự tải lại ngầm
   const [refreshing, setRefreshing] = useState(false)
+  // id các bài đã đọc (Lịch sử đọc lưu trên máy), để làm mờ trong danh sách
+  const history = useHistory()
+  const readIds = new Set((history.data ?? []).map((item) => item.article.id))
 
   const onRefresh = async () => {
     setRefreshing(true)
@@ -59,6 +64,7 @@ export function NewsList({
     return (
       <YStack flex={1}>
         {header}
+        <WakeUpNotice />
         <ArticleListSkeleton />
       </YStack>
     )
@@ -86,11 +92,16 @@ export function NewsList({
       renderItem={({ item, index }) => (
         // Bài hiện dần và trượt lên nhẹ khi xuất hiện
         <Animated.View entering={enterAnimation(index % NEWS_PAGE_SIZE)}>
-          <ArticleCard article={item} onPress={onPressArticle} selected={item.id === selectedId} />
+          <ArticleCard
+            article={item}
+            onPress={onPressArticle}
+            selected={item.id === selectedId}
+            read={readIds.has(item.id)}
+          />
         </Animated.View>
       )}
-      // Báo FlatList vẽ lại khi đổi bài đang chọn
-      extraData={selectedId}
+      // Báo FlatList vẽ lại khi đổi bài đang chọn hoặc vừa đọc thêm bài
+      extraData={`${selectedId}|${history.data?.length ?? 0}`}
       ItemSeparatorComponent={() => <Separator mx="3" />}
       ListHeaderComponent={header}
       ListEmptyComponent={<EmptyState message={emptyMessage} />}
