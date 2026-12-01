@@ -21,10 +21,14 @@ export default function HomeScreen() {
 
   return (
     <YStack flex={1} bg="background">
-      <ScreenHeader title="Tin mới" subtitle={today}>
-        {interests.data && <InterestChips interests={interests.data} value={filter} onChange={setFilter} />}
-      </ScreenHeader>
-      <NewsSplitView query={news} />
+      <NewsSplitView
+        query={news}
+        header={
+          <ScreenHeader title="Tin mới" subtitle={today}>
+            {interests.data && <InterestChips interests={interests.data} value={filter} onChange={setFilter} />}
+          </ScreenHeader>
+        }
+      />
     </YStack>
   )
 }

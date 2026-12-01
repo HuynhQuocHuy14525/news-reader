@@ -8,6 +8,7 @@ import { Button, Spinner, Text, XStack, YStack } from 'tamagui'
 import { BookmarkButton } from '@/features/bookmarks/components/BookmarkButton'
 import { InlineSummary } from '@/features/ai/components/InlineSummary'
 import { addToHistory } from '@/features/bookmarks/history'
+import { useResponsive } from '@/hooks/use-responsive'
 import { useFontSize } from '@/features/settings/settings-store'
 import type { ArticleDetail } from '@/types/article'
 
@@ -32,6 +33,9 @@ export function ArticleDetailView({ id }: { id: string }) {
   // Cỡ chữ nội dung bài theo Cài đặt của người dùng (B10), mặc định 17.
   // Hook phải gọi trước các lệnh return bên dưới, nếu không React báo lỗi
   const fontSize = useFontSize()
+  // Màn thấp (điện thoại xoay ngang): ảnh bìa tối đa 40% chiều cao để còn chỗ thấy tiêu đề và nội dung
+  const { height } = useResponsive()
+  const coverMaxHeight = height < 500 ? Math.round(height * 0.4) : undefined
   // Đang mở tóm tắt AI của bài nào. Lưu theo id để sang bài khác (màn chia đôi trên tablet) thì tự đóng
   const [summaryFor, setSummaryFor] = useState<string | null>(null)
 
@@ -58,7 +62,7 @@ export function ArticleDetailView({ id }: { id: string }) {
       {article.imageUrl && (
         <Image
           source={{ uri: article.imageUrl }}
-          style={{ width: '100%', aspectRatio: 16 / 9 }}
+          style={{ width: '100%', aspectRatio: 16 / 9, maxHeight: coverMaxHeight }}
           contentFit="cover"
           transition={200}
         />

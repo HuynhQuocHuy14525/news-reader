@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Text, XStack, YStack } from 'tamagui'
 
+import { useResponsive } from '@/hooks/use-responsive'
+
 import { BackButton } from './BackButton'
 
 interface ScreenHeaderProps {
@@ -18,17 +20,26 @@ interface ScreenHeaderProps {
 /** Tiêu đề lớn đầu màn hình, tự chừa khoảng tai thỏ / thanh trạng thái */
 export function ScreenHeader({ title, subtitle, showBack, right, children }: ScreenHeaderProps) {
   const insets = useSafeAreaInsets()
+  // Điện thoại xoay ngang chỉ cao khoảng 400: thu nhỏ tiêu đề, bỏ dòng phụ để chừa chỗ cho nội dung
+  const { height } = useResponsive()
+  const compact = height < 500
   return (
-    <YStack px="4" pb="3" gap="3" bg="background" style={{ paddingTop: insets.top + 12 }}>
+    <YStack
+      px="4"
+      pb={compact ? '2' : '3'}
+      gap={compact ? '2' : '3'}
+      bg="background"
+      style={{ paddingTop: insets.top + (compact ? 6 : 12), paddingLeft: insets.left + 16 }}
+    >
       <XStack items="center" justify="space-between" gap="3">
         {showBack && <BackButton />}
         <YStack flex={1}>
-          {subtitle && (
+          {subtitle && !compact && (
             <Text fontSize="xs" color="color-10" textTransform="uppercase">
               {subtitle}
             </Text>
           )}
-          <Text fontSize="3xl" fontWeight="800">
+          <Text fontSize={compact ? 'xl' : '3xl'} fontWeight="800">
             {title}
           </Text>
         </YStack>

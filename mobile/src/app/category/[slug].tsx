@@ -29,8 +29,7 @@ export default function CategoryNewsScreen() {
 
   return (
     <YStack flex={1} bg="background">
-      {header}
-      <NewsSplitView query={news} emptyMessage="Chuyên mục này chưa có bài viết" />
+      <NewsSplitView query={news} header={header} emptyMessage="Chuyên mục này chưa có bài viết" />
     </YStack>
   )
 }
