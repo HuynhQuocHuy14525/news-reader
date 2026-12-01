@@ -2,11 +2,14 @@ import { Button, Spinner, Text, XStack, YStack } from 'tamagui'
 
 import { getErrorMessage } from '@/features/news/errors'
 
+import { useMessageText } from '../text-style'
+
 import { useSummary } from '../hooks'
 
 /** Khung tóm tắt bài bằng AI: đang tải thì có vòng xoay, lỗi thì có nút thử lại */
 export function SummaryCard({ articleId }: { articleId: string }) {
   const { data, isPending, isError, error, refetch, isFetching } = useSummary(articleId)
+  const text = useMessageText()
 
   return (
     <YStack gap="3" p="4" rounded="6" bg="color-2" borderWidth={1} borderColor="border-color">
@@ -34,7 +37,7 @@ export function SummaryCard({ articleId }: { articleId: string }) {
             .map((point) => (
               <XStack key={point} gap="2">
                 <Text color="#0090FF">•</Text>
-                <Text flex={1} lineHeight={22}>
+                <Text flex={1} {...text}>
                   {point}
                 </Text>
               </XStack>
