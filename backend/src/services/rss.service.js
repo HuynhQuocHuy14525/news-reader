@@ -133,21 +133,42 @@ function toArticle(item, source, category) {
   }
 }
 
-async function loadFeed(source, category) {
+/** Các lần đọc RSS đang chạy, để nhiều request cùng lúc chỉ đọc 1 lần */
+const inflight = new Map()
+
+async function fetchFeed(source, category) {
   const key = `${source.id}:${category}`
-  const cached = feedCache.get(key)
-  if (cached && Date.now() - cached.at < CACHE_TTL_MS) return cached.articles
+  if (inflight.has(key)) return inflight.get(key)
 
-  const file = source.feeds[category] ?? category
-  const xml = await fetchText(`${source.rssBase}${file}.rss`)
-  const items = xmlParser.parse(xml)?.rss?.channel?.item ?? []
-  const articles = (Array.isArray(items) ? items : [items])
-    .map((item) => toArticle(item, source, category))
-    .filter((a) => a.url && a.title)
+  const job = (async () => {
+    const file = source.feeds[category] ?? category
+    const xml = await fetchText(`${source.rssBase}${file}.rss`)
+    const items = xmlParser.parse(xml)?.rss?.channel?.item ?? []
+    const articles = (Array.isArray(items) ? items : [items])
+      .map((item) => toArticle(item, source, category))
+      .filter((a) => a.url && a.title)
 
-  for (const a of articles) articleById.set(a.id, a)
-  feedCache.set(key, { at: Date.now(), articles })
-  return articles
+    for (const a of articles) articleById.set(a.id, a)
+    feedCache.set(key, { at: Date.now(), articles })
+    return articles
+  })().finally(() => inflight.delete(key))
+
+  inflight.set(key, job)
+  return job
+}
+
+/**
+ * Đã có bản lưu thì trả ngay, kể cả khi đã quá 5 phút (lúc đó đọc lại RSS chạy nền,
+ * lần gọi sau mới có tin mới). Người dùng không phải chờ server đi đọc 3 báo.
+ * Chỉ lần đầu tiên chưa có gì mới phải chờ.
+ */
+async function loadFeed(source, category) {
+  const cached = feedCache.get(`${source.id}:${category}`)
+  if (!cached) return fetchFeed(source, category)
+  if (Date.now() - cached.at >= CACHE_TTL_MS) {
+    fetchFeed(source, category).catch((err) => console.warn('[rss]', err.message))
+  }
+  return cached.articles
 }
 
 /**
@@ -285,4 +306,16 @@ export async function getArticleDetail(id) {
   // Chỉ lưu khi lấy được nội dung thật, để lần sau còn thử lại
   if (content) detailById.set(id, detail)
   return detail
+}
+
+/**
+ * Đọc sẵn tin ngay khi server vừa bật và cứ 5 phút đọc lại một lần,
+ * để request đầu tiên của app đã có tin trong bộ nhớ, không phải chờ đọc RSS.
+ */
+function warmUp() {
+  getArticles().catch((err) => console.warn('[rss] đọc sẵn tin lỗi:', err.message))
+}
+if (process.env.NODE_ENV !== 'test') {
+  warmUp()
+  setInterval(warmUp, CACHE_TTL_MS).unref()
 }
