@@ -157,9 +157,11 @@ npx eas-cli@latest login
 npx eas-cli@latest build -p android --profile preview
 ```
 
-Profile `preview` trong `mobile/eas.json` đã cấu hình build ra APK. Trước khi build, sửa `EXPO_PUBLIC_API_URL` trong đó thành địa chỉ backend đã deploy. File `.env` nằm trong `.gitignore` nên EAS không mang lên máy build. Backend phải chạy online (ví dụ Render, Railway) thì APK cài trên máy khác mới gọi được API.
+Profile `preview` trong `mobile/eas.json` đã cấu hình build ra APK. Trước khi build, sửa `EXPO_PUBLIC_API_URL` trong đó thành địa chỉ backend đã deploy. File `.env` nằm trong `.gitignore` nên EAS không mang lên máy build. Backend phải chạy online thì APK cài trên máy khác mới gọi được API.
 
-**Link tải APK:** _(cập nhật sau khi build)_
+**Backend đã deploy:** https://news-reader-backend-itbi.onrender.com/api (gói miễn phí của Render, sau 15 phút không dùng sẽ ngủ, lần gọi đầu mất khoảng 50 giây).
+
+**Link tải APK:** https://expo.dev/accounts/huynhquochuy/projects/news-reader/builds/7dbb065c-1fff-4f0d-a5fd-e04deddaf4d5 (mở trên điện thoại, bấm **Install**; hoặc quét mã QR trên trang bằng camera)
 
 ## Quy ước làm việc nhóm
 
