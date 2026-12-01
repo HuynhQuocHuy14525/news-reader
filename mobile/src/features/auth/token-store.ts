@@ -59,5 +59,7 @@ export function useToken() {
       return () => listeners.delete(listener)
     },
     () => currentToken,
+    // Bản web dựng trang trên server (SSR) không có token, coi như "đang đọc"
+    () => undefined,
   )
 }
