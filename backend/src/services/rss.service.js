@@ -54,7 +54,8 @@ const SOURCES = [
 
 // Đọc lại RSS sau 5 phút, trong lúc đó dùng bản đã lưu để trả lời nhanh
 const CACHE_TTL_MS = 5 * 60 * 1000
-const FETCH_TIMEOUT_MS = 10 * 1000
+// Server ở Mỹ đọc báo Việt Nam đôi khi chậm, 10 giây hay bị hết giờ
+const FETCH_TIMEOUT_MS = 20 * 1000
 const USER_AGENT = 'Mozilla/5.0 (NewsReader student project)'
 
 const xmlParser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '' })

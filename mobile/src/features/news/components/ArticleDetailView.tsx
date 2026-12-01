@@ -15,7 +15,11 @@ import { getErrorMessage } from '../errors'
 import { formatRelativeTime } from '../format'
 import { useArticle } from '../hooks'
 import { ArticleBody, lineHeight } from './ArticleBody'
+import { ListenButton } from './ListenButton'
 import { ErrorState } from './ListStates'
+import { WakeUpNotice } from './WakeUpNotice'
+
+const AI_COLOR = '#7C3AED'
 
 
 /**
@@ -38,6 +42,7 @@ export function ArticleDetailView({ id }: { id: string }) {
     return (
       <YStack flex={1} items="center" justify="center">
         <Spinner size="large" />
+        <WakeUpNotice />
       </YStack>
     )
   }
@@ -58,9 +63,12 @@ export function ArticleDetailView({ id }: { id: string }) {
         <Text fontSize={24} fontWeight="800" lineHeight={lineHeight(24, 1.3)}>
           {article.title}
         </Text>
-        {/* Đặt nút lưu ngay dưới tiêu đề để không phải cuộn hết bài mới thấy. Chưa đăng nhập thì nút tự mở màn Đăng nhập */}
-        <XStack>
+        {/* Nút lưu và nút AI ngay dưới tiêu đề, không phải cuộn hết bài mới thấy.
+            Chưa đăng nhập thì nút lưu tự mở màn Đăng nhập */}
+        <XStack gap="2" flexWrap="wrap">
           <BookmarkButton article={article} />
+          <AiButton articleId={article.id} />
+          <ListenButton article={article} />
         </XStack>
         {/* Đoạn mô tả in đậm như sapo của báo */}
         <Text fontWeight="600" fontSize={fontSize} lineHeight={lineHeight(fontSize, 1.6)}>
@@ -68,10 +76,8 @@ export function ArticleDetailView({ id }: { id: string }) {
         </Text>
         <ArticleBody article={article} fontSize={fontSize} />
 
-        {/* Mở màn AI tóm tắt & hỏi đáp về bài này (B8) */}
-        <Button onPress={() => router.push(`/ai/${article.id}` as Href)}>
-          ✨ Tóm tắt & hỏi AI
-        </Button>
+        {/* Đọc xong muốn hỏi thêm thì có nút AI ở cuối bài */}
+        <AiButton articleId={article.id} label="✨ Hỏi AI về bài này" />
 
         <Button mt="2" onPress={() => openBrowserAsync(article.url)}>
           {`Đọc bài gốc trên ${article.sourceName}`}
@@ -79,6 +85,24 @@ export function ArticleDetailView({ id }: { id: string }) {
       </YStack>
     </ScrollView>
   )
+}
+
+/** Mở màn AI tóm tắt & hỏi đáp về bài này (B8) */
+function AiButton({ articleId, label = '✨ Tóm tắt bằng AI' }: { articleId: string; label?: string }) {
+  return (
+    <Button color="white" style={{ backgroundColor: AI_COLOR }} onPress={() => router.push(`/ai/${articleId}` as Href)}>
+      {label}
+    </Button>
+  )
+}
+
+/** Số phút đọc ước tính: đếm chữ trong bài, người đọc trung bình khoảng 200 chữ một phút */
+function readingMinutes(article: ArticleDetail) {
+  const text = article.blocks?.length
+    ? article.blocks.map((b) => (b.type === 'image' ? '' : b.text)).join(' ')
+    : article.content
+  const words = `${article.summary} ${text}`.split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.round(words / 200))
 }
 
 function ArticleMeta({ article }: { article: ArticleDetail }) {
@@ -99,7 +123,7 @@ function ArticleMeta({ article }: { article: ArticleDetail }) {
         </Text>
       )}
       <Text fontSize="sm" color="color-10">
-        {article.sourceName} · {formatRelativeTime(article.publishedAt)}
+        {article.sourceName} · {formatRelativeTime(article.publishedAt)} · {readingMinutes(article)} phút đọc
       </Text>
     </XStack>
   )
