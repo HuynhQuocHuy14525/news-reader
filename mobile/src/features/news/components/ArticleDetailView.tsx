@@ -1,11 +1,12 @@
 import { Image } from 'expo-image'
 import { router, type Href } from 'expo-router'
 import { openBrowserAsync } from 'expo-web-browser'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ScrollView } from 'react-native'
 import { Button, Spinner, Text, XStack, YStack } from 'tamagui'
 
 import { BookmarkButton } from '@/features/bookmarks/components/BookmarkButton'
+import { InlineSummary } from '@/features/ai/components/InlineSummary'
 import { addToHistory } from '@/features/bookmarks/history'
 import { useFontSize } from '@/features/settings/settings-store'
 import type { ArticleDetail } from '@/types/article'
@@ -31,6 +32,8 @@ export function ArticleDetailView({ id }: { id: string }) {
   // Cỡ chữ nội dung bài theo Cài đặt của người dùng (B10), mặc định 17.
   // Hook phải gọi trước các lệnh return bên dưới, nếu không React báo lỗi
   const fontSize = useFontSize()
+  // Đang mở tóm tắt AI của bài nào. Lưu theo id để sang bài khác (màn chia đôi trên tablet) thì tự đóng
+  const [summaryFor, setSummaryFor] = useState<string | null>(null)
 
   // Mở được bài thì ghi vào Lịch sử đọc (B6 của Dũng). Chỉ chạy lại khi sang bài khác
   const loadedId = article?.id
@@ -47,6 +50,8 @@ export function ArticleDetailView({ id }: { id: string }) {
     )
   }
   if (isError) return <ErrorState message={getErrorMessage(error)} onRetry={() => refetch()} />
+
+  const showSummary = summaryFor === article.id
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 48 }}>
@@ -67,9 +72,19 @@ export function ArticleDetailView({ id }: { id: string }) {
             Chưa đăng nhập thì nút lưu tự mở màn Đăng nhập */}
         <XStack gap="2" flexWrap="wrap">
           <BookmarkButton article={article} />
-          <AiButton articleId={article.id} />
+          <Button
+            color="white"
+            style={{ backgroundColor: AI_COLOR }}
+            onPress={() => setSummaryFor(showSummary ? null : article.id)}
+            aria-expanded={showSummary}
+          >
+            {showSummary ? '✨ Ẩn tóm tắt' : '✨ Tóm tắt bằng AI'}
+          </Button>
           <ListenButton article={article} />
         </XStack>
+
+        {/* Bấm nút thì tóm tắt hiện ngay dưới đây, không phải chuyển sang màn AI */}
+        {showSummary && <InlineSummary articleId={article.id} color={AI_COLOR} />}
         {/* Đoạn mô tả in đậm như sapo của báo */}
         <Text fontWeight="600" fontSize={fontSize} lineHeight={lineHeight(fontSize, 1.6)}>
           {article.summary}
@@ -87,8 +102,8 @@ export function ArticleDetailView({ id }: { id: string }) {
   )
 }
 
-/** Mở màn AI tóm tắt & hỏi đáp về bài này (B8) */
-function AiButton({ articleId, label = '✨ Tóm tắt bằng AI' }: { articleId: string; label?: string }) {
+/** Mở màn AI hỏi đáp về bài này (B8) */
+function AiButton({ articleId, label }: { articleId: string; label: string }) {
   return (
     <Button color="white" style={{ backgroundColor: AI_COLOR }} onPress={() => router.push(`/ai/${articleId}` as Href)}>
       {label}

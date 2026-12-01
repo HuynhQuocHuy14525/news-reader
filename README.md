@@ -25,6 +25,21 @@ Bài tập lớn môn **Lập trình cho thiết bị di động** (422000181701
 10. Chọn chủ đề quan tâm khi mở app lần đầu
 11. Cài đặt giao diện sáng/tối, cỡ chữ
 
+Tiện ích thêm khi đọc bài:
+
+- **Tóm tắt AI ngay trong bài**: bấm "✨ Tóm tắt bằng AI" dưới tiêu đề, 3 ý chính hiện ngay, không phải chuyển màn
+- **Nghe đọc bài** bằng giọng tiếng Việt của máy (nút "🔊 Nghe bài")
+- Hiện **thời gian đọc** ước tính ("3 phút đọc")
+- **Bài đã đọc** trong danh sách được làm mờ và ghi "Đã đọc"
+- Màn Tìm kiếm nhớ **5 từ khóa gần đây**
+- Nút **Chia sẻ** bài qua các app khác
+- Tải lâu thì báo **"Đang đánh thức máy chủ…"** (backend miễn phí ngủ sau 15 phút)
+
+## Dùng thử
+
+- **Tải APK:** xem mục [Build APK](#build-apk) bên dưới
+- **Tài khoản demo:** email `demo@newsreader.vn`, mật khẩu `demo123` (hoặc tự đăng ký tài khoản mới)
+
 ## Công nghệ
 
 | Phần | Công nghệ |
@@ -33,7 +48,9 @@ Bài tập lớn môn **Lập trình cho thiết bị di động** (422000181701
 | Giao diện | Tamagui (config v6) |
 | Gọi API | Axios + TanStack Query |
 | Animation | React Native Reanimated |
-| Backend | Node.js + Express (đọc RSS các báo ra JSON, gọi AI) |
+| Backend | Node.js + Express (đọc RSS các báo ra JSON, gọi AI Gemini), deploy trên Render |
+| Lưu dữ liệu | PostgreSQL trên Render (tài khoản, bài đã lưu); lịch sử đọc, cài đặt lưu trên máy (AsyncStorage) |
+| Đọc to | expo-speech |
 | Build | EAS Build (file APK) |
 
 ## Đối chiếu yêu cầu đề bài
@@ -161,7 +178,7 @@ Profile `preview` trong `mobile/eas.json` đã cấu hình build ra APK. Trướ
 
 **Backend đã deploy:** https://news-reader-backend-itbi.onrender.com/api (gói miễn phí của Render, sau 15 phút không dùng sẽ ngủ, lần gọi đầu mất khoảng 50 giây).
 
-**Link tải APK:** https://expo.dev/accounts/huynhquochuy/projects/news-reader/builds/c710692d-df14-474c-861c-9c7c4c689ff3 (mở trên điện thoại, bấm **Install**; hoặc quét mã QR trên trang bằng camera)
+**Link tải APK:** https://expo.dev/accounts/huynhquochuy/projects/news-reader/builds/e0865793-0541-4798-8acd-b53ae8780838 (mở trên điện thoại, bấm **Install**; hoặc quét mã QR trên trang bằng camera)
 
 ## Quy ước làm việc nhóm
 
