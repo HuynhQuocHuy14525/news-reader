@@ -1,5 +1,5 @@
 import { router, type Href } from 'expo-router'
-import { ScrollView } from 'react-native'
+import { Alert, ScrollView } from 'react-native'
 import { Separator, Spinner, YStack } from 'tamagui'
 
 import { useAuth, useLogout } from '@/features/auth/hooks'
@@ -19,6 +19,13 @@ export default function ProfileScreen() {
   const bookmarks = useBookmarks()
   const history = useHistory()
   const settings = useSettings()
+
+  // Hỏi lại cho chắc, tránh bấm nhầm. Lịch sử và cài đặt lưu trên máy nên vẫn giữ sau khi đăng xuất
+  const confirmLogout = () =>
+    Alert.alert('Đăng xuất?', 'Bạn sẽ cần đăng nhập lại để xem bài đã lưu.', [
+      { text: 'Hủy', style: 'cancel' },
+      { text: 'Đăng xuất', style: 'destructive', onPress: logout },
+    ])
 
   return (
     <YStack flex={1} bg="background">
@@ -52,7 +59,7 @@ export default function ProfileScreen() {
 
         {user && (
           <MenuGroup>
-            <MenuRow icon="🚪" label="Đăng xuất" color="red" onPress={logout} />
+            <MenuRow icon="🚪" label="Đăng xuất" color="red" onPress={confirmLogout} />
           </MenuGroup>
         )}
       </ScrollView>
