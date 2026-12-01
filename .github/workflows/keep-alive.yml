@@ -1,0 +1,16 @@
+# Gói miễn phí của Render cho server "ngủ" sau 15 phút không ai gọi,
+# lần mở app tiếp theo phải chờ server thức dậy khoảng 30-50 giây.
+# Workflow này gọi /api/health 10 phút một lần để server luôn thức.
+name: Giữ backend luôn thức
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gọi /api/health
+        run: curl -fsS --max-time 90 https://news-reader-backend-itbi.onrender.com/api/health || true
