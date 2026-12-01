@@ -1,4 +1,5 @@
 import { Image } from 'expo-image'
+import { router, type Href } from 'expo-router'
 import { openBrowserAsync } from 'expo-web-browser'
 import { useEffect } from 'react'
 import { ScrollView } from 'react-native'
@@ -6,6 +7,7 @@ import { Button, Spinner, Text, XStack, YStack } from 'tamagui'
 
 import { BookmarkButton } from '@/features/bookmarks/components/BookmarkButton'
 import { addToHistory } from '@/features/bookmarks/history'
+import { useFontSize } from '@/features/settings/settings-store'
 import type { ArticleDetail } from '@/types/article'
 
 import { findCategory } from '../categories'
@@ -15,8 +17,6 @@ import { useArticle } from '../hooks'
 import { ArticleBody, lineHeight } from './ArticleBody'
 import { ErrorState } from './ListStates'
 
-// Cỡ chữ nội dung bài. TODO(B10): thay bằng useFontSize() khi phần Cài đặt của Dũng xong
-const BODY_FONT_SIZE = 17
 
 /**
  * Nội dung một bài: ảnh, tiêu đề, nguồn, các đoạn văn, nút mở bài gốc.
@@ -24,6 +24,9 @@ const BODY_FONT_SIZE = 17
  */
 export function ArticleDetailView({ id }: { id: string }) {
   const { data: article, isPending, isError, error, refetch } = useArticle(id)
+  // Cỡ chữ nội dung bài theo Cài đặt của người dùng (B10), mặc định 17.
+  // Hook phải gọi trước các lệnh return bên dưới, nếu không React báo lỗi
+  const fontSize = useFontSize()
 
   // Mở được bài thì ghi vào Lịch sử đọc (B6 của Dũng). Chỉ chạy lại khi sang bài khác
   const loadedId = article?.id
@@ -60,12 +63,15 @@ export function ArticleDetailView({ id }: { id: string }) {
           <BookmarkButton article={article} />
         </XStack>
         {/* Đoạn mô tả in đậm như sapo của báo */}
-        <Text fontWeight="600" fontSize={BODY_FONT_SIZE} lineHeight={lineHeight(BODY_FONT_SIZE, 1.6)}>
+        <Text fontWeight="600" fontSize={fontSize} lineHeight={lineHeight(fontSize, 1.6)}>
           {article.summary}
         </Text>
-        <ArticleBody article={article} fontSize={BODY_FONT_SIZE} />
+        <ArticleBody article={article} fontSize={fontSize} />
 
-        {/* TODO(B8): nút "Tóm tắt bằng AI" -> router.push('/ai/' + article.id) khi màn AI của Dũng xong */}
+        {/* Mở màn AI tóm tắt & hỏi đáp về bài này (B8) */}
+        <Button onPress={() => router.push(`/ai/${article.id}` as Href)}>
+          ✨ Tóm tắt & hỏi AI
+        </Button>
 
         <Button mt="2" onPress={() => openBrowserAsync(article.url)}>
           {`Đọc bài gốc trên ${article.sourceName}`}
