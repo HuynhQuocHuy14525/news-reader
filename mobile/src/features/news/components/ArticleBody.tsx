@@ -1,6 +1,5 @@
 import { Image } from 'expo-image'
 import { useState } from 'react'
-import { Platform } from 'react-native'
 import { Text, YStack } from 'tamagui'
 
 import type { ArticleBlock, ArticleDetail } from '@/types/article'
@@ -9,11 +8,12 @@ import type { ArticleBlock, ArticleDetail } from '@/types/article'
 const DEFAULT_IMAGE_RATIO = 3 / 2
 
 /**
- * Khoảng cách dòng = cỡ chữ x hệ số. Trên điện thoại lineHeight tính bằng px,
- * còn trên web một số không có đơn vị được hiểu là hệ số nhân, nên phải tách 2 trường hợp.
+ * Khoảng cách dòng của chữ. Tamagui hiểu lineHeight là HỆ SỐ NHÂN với cỡ chữ
+ * trên cả điện thoại lẫn web (giống CSS): truyền 1.6 thành 17 x 1.6 = 27px.
+ * Truyền số px (ví dụ 27) sẽ thành 17 x 27, các dòng cách nhau rất xa.
  */
-export function lineHeight(fontSize: number, ratio: number) {
-  return Platform.OS === 'web' ? ratio : Math.round(fontSize * ratio)
+export function lineHeight(_fontSize: number, ratio: number) {
+  return ratio
 }
 
 /**
