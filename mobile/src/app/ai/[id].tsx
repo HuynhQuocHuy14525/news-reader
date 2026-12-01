@@ -2,16 +2,16 @@ import { useLocalSearchParams } from 'expo-router'
 import { useRef } from 'react'
 import { KeyboardAvoidingView, Platform, ScrollView, type ScrollViewInstance } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Spinner, Text, XStack, YStack } from 'tamagui'
+import { Text, XStack, YStack } from 'tamagui'
 
-import { ChatBubble } from '@/features/ai/components/ChatBubble'
+import { ChatBubble, TypingIndicator } from '@/features/ai/components/ChatBubble'
 import { ChatInput, SuggestedQuestions } from '@/features/ai/components/ChatInput'
 import { SummaryCard } from '@/features/ai/components/SummaryCard'
 import { useAiChat } from '@/features/ai/hooks'
 import { useArticle } from '@/features/news/hooks'
 import { ScreenHeader } from '@/features/news/components/ScreenHeader'
 
-// Màn hình #9 AI tóm tắt & hỏi đáp, mở từ màn chi tiết bài: router.push('/ai/' + article.id)
+// Màn hình #9 AI tóm tắt & hỏi đáp (giao diện kiểu ChatGPT), mở từ màn chi tiết bài: router.push('/ai/' + article.id)
 export default function AiScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
   const insets = useSafeAreaInsets()
@@ -27,38 +27,30 @@ export default function AiScreen() {
         <ScrollView
           ref={scrollRef}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ padding: 16, gap: 16, maxWidth: 720, width: '100%', alignSelf: 'center' }}
+          // Một cột ở giữa, rộng tối đa 760px như ChatGPT; màn nhỏ thì chiếm hết chiều ngang
+          contentContainerStyle={{ padding: 16, gap: 24, maxWidth: 760, width: '100%', alignSelf: 'center' }}
           // Có tin nhắn mới thì tự cuộn xuống cuối
           onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
         >
+          {/* Bài đang hỏi: dòng nhỏ, mờ, để biết AI đang nói về bài nào */}
           {article.data && (
-            <Text fontSize="lg" fontWeight="700" numberOfLines={3}>
-              {article.data.title}
-            </Text>
+            <XStack gap="2" px="3" py="2.5" rounded="4" bg="color-2" items="center">
+              <Text fontSize="sm">📰</Text>
+              <Text flex={1} fontSize="sm" color="color-11" numberOfLines={2}>
+                {article.data.title}
+              </Text>
+            </XStack>
           )}
 
           <SummaryCard articleId={id} />
-
-          <Text fontWeight="700" mt="2">
-            💬 Hỏi AI về bài này
-          </Text>
-
-          {chat.messages.length === 0 && <SuggestedQuestions onPick={chat.send} />}
 
           {chat.messages.map((message) => (
             <ChatBubble key={message.id} message={message} onRetry={() => chat.retry(message)} />
           ))}
 
-          {chat.isPending && (
-            <XStack items="center" gap="2" self="flex-start">
-              <Spinner size="small" />
-              <Text color="color-11">AI đang trả lời…</Text>
-            </XStack>
-          )}
+          {chat.isPending && <TypingIndicator />}
 
-          <Text fontSize="xs" color="color-10" text="center">
-            AI chỉ trả lời dựa trên nội dung bài và có thể sai, hãy đọc bài gốc để chắc chắn.
-          </Text>
+          {chat.messages.length === 0 && <SuggestedQuestions onPick={chat.send} />}
         </ScrollView>
 
         <YStack style={{ paddingBottom: insets.bottom }} bg="background">
