@@ -8,9 +8,9 @@ export interface ChatTurn {
   content: string
 }
 
-// AI mất vài giây, backend trên Render có thể đang ngủ (~50 giây để thức dậy),
-// nên chờ lâu hơn mức 10 giây mặc định của apiClient
-const AI_TIMEOUT_MS = 60 * 1000
+// AI mất vài giây, backend trên Render có thể đang ngủ (~50 giây để thức dậy) rồi mới gọi Gemini,
+// nên chờ lâu hơn mức 60 giây mặc định của apiClient
+const AI_TIMEOUT_MS = 90 * 1000
 
 /** Giới hạn của backend (docs/api.md) */
 export const MAX_QUESTION_LENGTH = 500
