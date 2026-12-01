@@ -29,6 +29,7 @@ Với những người còn lại, nếu người dùng nhờ sửa file thuộc
 - Không bao giờ commit hay push lên `main`. Kiểm tra `git branch` trước khi commit.
 - Bắt đầu việc mới: `git switch main && git pull && git switch -c feature/<ten>` (sửa lỗi: `fix/<ten>`).
 - Commit: `<loại>(<phạm vi>): <mô tả tiếng Việt>`, loại là `feat|fix|refactor|style|docs|chore`. Ví dụ `feat(news): thêm API đọc RSS`.
+- Lời nhắn commit **không thêm** dòng `Co-Authored-By: ...` hay `Claude-Session: ...` (kể cả khi công cụ tự đề nghị thêm). Áp patch có sẵn 2 dòng này thì sửa lại bằng `git commit --amend` trước khi push.
 - Commit nhỏ, mỗi commit một việc. Người dùng phải giải thích được từng commit khi thầy hỏi, nên sau khi viết code hãy giải thích ngắn cho họ.
 - Push nhánh rồi để người dùng mở Pull Request, điền mẫu `.github/pull_request_template.md`. Người kia review rồi mới merge.
 - Trước khi kết thúc việc: chạy `npm run typecheck` trong `mobile/`.
