@@ -15,7 +15,9 @@ import { getErrorMessage } from '../errors'
 import { formatRelativeTime } from '../format'
 import { useArticle } from '../hooks'
 import { ArticleBody, lineHeight } from './ArticleBody'
+import { ListenButton } from './ListenButton'
 import { ErrorState } from './ListStates'
+import { WakeUpNotice } from './WakeUpNotice'
 
 const AI_COLOR = '#7C3AED'
 
@@ -40,6 +42,7 @@ export function ArticleDetailView({ id }: { id: string }) {
     return (
       <YStack flex={1} items="center" justify="center">
         <Spinner size="large" />
+        <WakeUpNotice />
       </YStack>
     )
   }
@@ -65,6 +68,7 @@ export function ArticleDetailView({ id }: { id: string }) {
         <XStack gap="2" flexWrap="wrap">
           <BookmarkButton article={article} />
           <AiButton articleId={article.id} />
+          <ListenButton article={article} />
         </XStack>
         {/* Đoạn mô tả in đậm như sapo của báo */}
         <Text fontWeight="600" fontSize={fontSize} lineHeight={lineHeight(fontSize, 1.6)}>
@@ -92,6 +96,15 @@ function AiButton({ articleId, label = '✨ Tóm tắt bằng AI' }: { articleId
   )
 }
 
+/** Số phút đọc ước tính: đếm chữ trong bài, người đọc trung bình khoảng 200 chữ một phút */
+function readingMinutes(article: ArticleDetail) {
+  const text = article.blocks?.length
+    ? article.blocks.map((b) => (b.type === 'image' ? '' : b.text)).join(' ')
+    : article.content
+  const words = `${article.summary} ${text}`.split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.round(words / 200))
+}
+
 function ArticleMeta({ article }: { article: ArticleDetail }) {
   const category = findCategory(article.category)
   return (
@@ -110,7 +123,7 @@ function ArticleMeta({ article }: { article: ArticleDetail }) {
         </Text>
       )}
       <Text fontSize="sm" color="color-10">
-        {article.sourceName} · {formatRelativeTime(article.publishedAt)}
+        {article.sourceName} · {formatRelativeTime(article.publishedAt)} · {readingMinutes(article)} phút đọc
       </Text>
     </XStack>
   )
