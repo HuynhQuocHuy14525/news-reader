@@ -102,7 +102,10 @@ export async function answerQuestion(article, question, history) {
   return generate({
     systemInstruction:
       'Bạn là trợ lý đọc báo, trả lời câu hỏi của người dùng về bài báo dưới đây bằng tiếng Việt, ngắn gọn, dễ hiểu. ' +
-      'Chỉ dựa vào nội dung bài. Nếu bài không nhắc tới điều được hỏi thì nói rõ là bài không đề cập, không tự bịa.\n\n' +
+      'Chỉ dựa vào nội dung bài. Nếu bài không nhắc tới điều được hỏi thì nói rõ là bài không đề cập, không tự bịa. ' +
+      // App hiện văn bản thuần, không hiểu Markdown: dấu ** hay * sẽ hiện nguyên ra màn hình
+      'Trả lời dạng văn bản thuần, viết hoa đúng chính tả, không dùng Markdown (không **in đậm**, không dấu *); ' +
+      'cần liệt kê thì mỗi ý một dòng bắt đầu bằng "- ".\n\n' +
       `--- BÀI BÁO ---\n${articleText(article)}`,
     contents,
   })
