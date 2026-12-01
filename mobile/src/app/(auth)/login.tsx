@@ -42,6 +42,7 @@ export default function LoginScreen() {
         onChangeText={setPassword}
         placeholder="Mật khẩu"
         secureTextEntry
+        type="password"
         autoCapitalize="none"
         autoComplete="current-password"
         textContentType="password"

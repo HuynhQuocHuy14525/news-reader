@@ -66,6 +66,7 @@ export default function RegisterScreen() {
         onChangeText={setPassword}
         placeholder={`Ít nhất ${MIN_PASSWORD_LENGTH} ký tự`}
         secureTextEntry
+        type="password"
         autoCapitalize="none"
         autoComplete="new-password"
         textContentType="newPassword"
@@ -77,6 +78,7 @@ export default function RegisterScreen() {
         onChangeText={setConfirm}
         placeholder="Nhập lại mật khẩu"
         secureTextEntry
+        type="password"
         autoCapitalize="none"
         autoComplete="new-password"
         textContentType="newPassword"
