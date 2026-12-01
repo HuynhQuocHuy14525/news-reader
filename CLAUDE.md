@@ -10,10 +10,11 @@ Chạy `git config user.name` để biết người dùng là ai, rồi chỉ l�
 
 | Người | Phần | Được sửa |
 |---|---|---|
-| Huỳnh Quốc Huy | A | `backend/src/routes/news.js`, `backend/src/services/rss.service.js`, `mobile/src/features/news/`, màn hình A trong README (trang chủ, chuyên mục, tìm kiếm, chi tiết bài, onboarding), `mobile/src/hooks/use-responsive.ts`, `mobile/eas.json` |
+| Huỳnh Quốc Huy | A và B | Phần A: `backend/src/routes/news.js`, `backend/src/services/rss.service.js`, `mobile/src/features/news/`, màn hình A trong README (trang chủ, chuyên mục, tìm kiếm, chi tiết bài, onboarding), `mobile/src/hooks/use-responsive.ts`, `mobile/eas.json`. Phần B: mọi file ghi ở dòng Đào Tiến Dũng bên dưới |
 | Đào Tiến Dũng | B | `backend/src/routes/{auth,bookmarks,ai}.js`, `backend/src/services/ai.service.js`, `mobile/src/features/{auth,bookmarks,ai}/`, `mobile/src/app/(tabs)/_layout.tsx`, màn hình B trong README |
 
-Nếu người dùng nhờ sửa file thuộc phần của người kia: **nhắc họ trước**, đề nghị báo cho người kia hoặc mở GitHub Issue thay vì tự sửa.
+Huỳnh Quốc Huy phụ trách cả phần B: khi Huy nhờ sửa file phần B thì sửa thẳng, không cần nhắc.
+Với những người còn lại, nếu người dùng nhờ sửa file thuộc phần của người kia: **nhắc họ trước**, đề nghị báo cho người kia hoặc mở GitHub Issue thay vì tự sửa.
 
 ## File dùng chung (sửa phải cẩn thận)
 
