@@ -70,3 +70,8 @@ Lịch sử đọc lưu ngay trên máy (AsyncStorage), không cần API.
 
 Backend tự lấy nội dung bài bằng hàm của phần tin tức (dùng chung `rss.service`), app không cần gửi nội dung lên.
 Khóa AI chỉ nằm trong `backend/.env`.
+
+- Dùng Gemini (Google). `summary` là 3–5 dòng, mỗi dòng bắt đầu bằng `- `. Tóm tắt của một bài được nhớ lại, gọi lần sau trả ngay.
+- `question` tối đa 500 ký tự; `history` chỉ lấy 10 lượt gần nhất.
+- AI có thể mất 5–20 giây: app nên cho 2 API này chờ lâu hơn mức 10 giây mặc định (khoảng 40 giây).
+- Lỗi: `400` thiếu/sai dữ liệu, `404` không có bài, `429` AI quá tải, `502` AI lỗi tạm thời, `503` máy chủ chưa cấu hình khóa AI.
