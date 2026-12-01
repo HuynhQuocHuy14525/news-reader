@@ -71,6 +71,8 @@ export function useSettings() {
       return () => listeners.delete(listener)
     },
     () => current,
+    // Bản web dựng trang trên server (SSR) chưa đọc được cài đặt trên máy, dùng mặc định
+    () => DEFAULT_SETTINGS,
   )
 }
 
