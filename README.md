@@ -178,7 +178,7 @@ Profile `preview` trong `mobile/eas.json` đã cấu hình build ra APK. Trướ
 
 **Backend đã deploy:** https://news-reader-backend-itbi.onrender.com/api (gói miễn phí của Render, sau 15 phút không dùng sẽ ngủ, lần gọi đầu mất khoảng 50 giây).
 
-**Link tải APK:** https://expo.dev/accounts/huynhquochuy/projects/news-reader/builds/c710692d-df14-474c-861c-9c7c4c689ff3 (mở trên điện thoại, bấm **Install**; hoặc quét mã QR trên trang bằng camera)
+**Link tải APK:** https://expo.dev/accounts/huynhquochuy/projects/news-reader/builds/e0865793-0541-4798-8acd-b53ae8780838 (mở trên điện thoại, bấm **Install**; hoặc quét mã QR trên trang bằng camera)
 
 ## Quy ước làm việc nhóm
 
