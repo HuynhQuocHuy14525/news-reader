@@ -3,7 +3,10 @@ import { ApiError, GoogleGenAI } from '@google/genai'
 // Gọi Gemini (Google). Khóa chỉ nằm trong backend/.env (AI_API_KEY), app không bao giờ thấy khóa.
 // Đổi model bằng biến AI_MODEL trong .env nếu cần, không phải sửa code.
 const DEFAULT_MODEL = 'gemini-3.8-flash'
-const TIMEOUT_MS = 30_000
+// Gemini (nhất là gói miễn phí) hay báo quá tải tạm thời (503/429): tự thử lại tối đa 3 lần,
+// chờ 1 giây rồi 2 giây. 3 lần x 12 giây + thời gian chờ vẫn nằm trong 40 giây app chờ (docs/api.md)
+const TIMEOUT_MS = 12_000
+const RETRY_OPTIONS = { attempts: 3, initialDelay: 1, maxDelay: 4 }
 // Bài báo thường chỉ vài nghìn ký tự; chặn trên để một bài bất thường không làm tốn quá nhiều
 const MAX_ARTICLE_CHARS = 30_000
 const MAX_CACHED_SUMMARIES = 200
@@ -41,7 +44,7 @@ async function generate({ systemInstruction, contents }) {
     const response = await getClient().models.generateContent({
       model: process.env.AI_MODEL || DEFAULT_MODEL,
       contents,
-      config: { systemInstruction, httpOptions: { timeout: TIMEOUT_MS } },
+      config: { systemInstruction, httpOptions: { timeout: TIMEOUT_MS, retryOptions: RETRY_OPTIONS } },
     })
     const text = response.text?.trim()
     if (!text) throw new AiError(502, 'AI không trả lời được câu này, bạn thử hỏi cách khác')
