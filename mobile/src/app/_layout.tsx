@@ -12,7 +12,10 @@ export default function RootLayout() {
   return (
     <TamaguiProvider config={tamaguiConfig} defaultTheme={theme}>
       <QueryClientProvider client={queryClient}>
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack screenOptions={{ headerShown: false }}>
+          {/* Màn AI mở dạng modal: trượt từ dưới lên, vuốt xuống để đóng (iOS) */}
+          <Stack.Screen name="ai/[id]" options={{ presentation: 'modal' }} />
+        </Stack>
       </QueryClientProvider>
     </TamaguiProvider>
   )
