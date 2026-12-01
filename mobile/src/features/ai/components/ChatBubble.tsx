@@ -1,5 +1,7 @@
 import { Text, YStack } from 'tamagui'
 
+import { useMessageText } from '../text-style'
+
 import type { ChatMessage } from '../hooks'
 
 const PRIMARY = '#0090FF'
@@ -7,6 +9,7 @@ const PRIMARY = '#0090FF'
 /** Một tin nhắn: câu hỏi của người dùng bên phải (nền xanh), câu trả lời của AI bên trái */
 export function ChatBubble({ message, onRetry }: { message: ChatMessage; onRetry: () => void }) {
   const mine = message.role === 'user'
+  const text = useMessageText()
   return (
     <YStack self={mine ? 'flex-end' : 'flex-start'} maxW="85%" gap="1">
       <YStack
@@ -16,7 +19,7 @@ export function ChatBubble({ message, onRetry }: { message: ChatMessage; onRetry
         bg={mine ? undefined : 'color-3'}
         style={mine ? { backgroundColor: PRIMARY, opacity: message.failed ? 0.6 : 1 } : undefined}
       >
-        <Text color={mine ? 'white' : 'color'} lineHeight={22}>
+        <Text color={mine ? 'white' : 'color'} {...text}>
           {message.content}
         </Text>
       </YStack>
