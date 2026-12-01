@@ -42,17 +42,17 @@ Bài tập lớn môn **Lập trình cho thiết bị di động** (422000181701
 
 | # | Yêu cầu | Cách đáp ứng | Vị trí trong code | Trạng thái |
 |---|---|---|---|---|
-| 1 | ~10 chức năng, 10–15 màn hình | 11 chức năng, 13 màn hình (bảng bên dưới) | `mobile/src/app/` | ⬜ |
-| 2 | Có backend | Express: tin tức từ RSS, tài khoản, bài đã lưu, AI | `backend/` | 🟡 |
-| 3 | Dùng Axios để gọi API | Một instance Axios dùng chung | `mobile/src/services/api-client.ts` | 🟡 |
+| 1 | ~10 chức năng, 10–15 màn hình | 11 chức năng, 13 màn hình (bảng bên dưới) | `mobile/src/app/` | ✅ |
+| 2 | Có backend | Express: tin tức từ RSS, tài khoản, bài đã lưu, AI | `backend/` | ✅ |
+| 3 | Dùng Axios để gọi API | Một instance Axios dùng chung | `mobile/src/services/api-client.ts` | ✅ |
 | 4 | Dùng Expo Project | Tạo bằng `create-expo-app` | `mobile/` | ✅ |
-| 5 | Build & phân phối qua internet | EAS Build ra APK, gửi link/QR để tải | `mobile/eas.json` | 🟡 |
-| 6 | AI basic | Tóm tắt bài, hỏi đáp về bài (gọi qua backend) | `mobile/src/features/ai/`, `backend/` | ⬜ |
-| 7 | Redux Toolkit hoặc TanStack Query | TanStack Query: cache tin, kéo làm mới, cuộn vô hạn | `mobile/src/services/query-client.ts`, `mobile/src/features/*/` | 🟡 |
+| 5 | Build & phân phối qua internet | EAS Build ra APK, gửi link/QR để tải | `mobile/eas.json` | ✅ |
+| 6 | AI basic | Tóm tắt bài, hỏi đáp về bài (gọi qua backend) | `mobile/src/features/ai/`, `backend/` | ✅ |
+| 7 | Redux Toolkit hoặc TanStack Query | TanStack Query: cache tin, kéo làm mới, cuộn vô hạn | `mobile/src/services/query-client.ts`, `mobile/src/features/*/` | ✅ |
 | 8 | Chạy trên thiết bị thật | Expo Go trên Android, cài APK | — | ⬜ |
-| 9 | Responsive (xoay ngang, tablet, iPad) | Cho phép xoay ngang, hỗ trợ iPad; màn hình rộng hiện lưới nhiều cột và chia đôi danh sách/chi tiết | `mobile/app.json`, `mobile/src/hooks/use-responsive.ts` | 🟡 |
-| 10 | Animation basic | Card hiện dần, skeleton khi tải, hiệu ứng nút lưu bài | `mobile/src/components/`, `mobile/src/features/news/` | ⬜ |
-| 11 | TamaGUI | `TamaguiProvider` bọc toàn app, mọi màn hình dùng component Tamagui | `mobile/tamagui.config.ts`, `mobile/src/app/_layout.tsx` | 🟡 |
+| 9 | Responsive (xoay ngang, tablet, iPad) | Cho phép xoay ngang, hỗ trợ iPad; màn hình rộng hiện lưới nhiều cột và chia đôi danh sách/chi tiết | `mobile/app.json`, `mobile/src/hooks/use-responsive.ts` | ✅ |
+| 10 | Animation basic | Card hiện dần, skeleton khi tải, hiệu ứng nút lưu bài | `mobile/src/components/`, `mobile/src/features/news/` | ✅ |
+| 11 | TamaGUI | `TamaguiProvider` bọc toàn app, mọi màn hình dùng component Tamagui | `mobile/tamagui.config.ts`, `mobile/src/app/_layout.tsx` | ✅ |
 | 12 | Link GitHub | Repo này | — | ✅ |
 
 ## Danh sách màn hình
@@ -161,7 +161,7 @@ Profile `preview` trong `mobile/eas.json` đã cấu hình build ra APK. Trướ
 
 **Backend đã deploy:** https://news-reader-backend-itbi.onrender.com/api (gói miễn phí của Render, sau 15 phút không dùng sẽ ngủ, lần gọi đầu mất khoảng 50 giây).
 
-**Link tải APK:** https://expo.dev/accounts/huynhquochuy/projects/news-reader/builds/7dbb065c-1fff-4f0d-a5fd-e04deddaf4d5 (mở trên điện thoại, bấm **Install**; hoặc quét mã QR trên trang bằng camera)
+**Link tải APK:** https://expo.dev/accounts/huynhquochuy/projects/news-reader/builds/5ff3d237-27bd-4d36-8e59-ccf9b5e4bcd2 (mở trên điện thoại, bấm **Install**; hoặc quét mã QR trên trang bằng camera)
 
 ## Quy ước làm việc nhóm
 
