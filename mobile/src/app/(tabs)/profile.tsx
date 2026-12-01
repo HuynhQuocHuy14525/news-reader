@@ -1,6 +1,7 @@
+import Constants from 'expo-constants'
 import { router, type Href } from 'expo-router'
 import { Alert, ScrollView } from 'react-native'
-import { Separator, Spinner, YStack } from 'tamagui'
+import { Separator, Spinner, Text, YStack } from 'tamagui'
 
 import { useAuth, useLogout } from '@/features/auth/hooks'
 import { MenuGroup, MenuRow } from '@/features/auth/components/MenuRow'
@@ -62,6 +63,11 @@ export default function ProfileScreen() {
             <MenuRow icon="🚪" label="Đăng xuất" color="red" onPress={confirmLogout} />
           </MenuGroup>
         )}
+
+        {/* Phiên bản lấy từ "version" trong app.json */}
+        <Text fontSize="xs" color="color-10" text="center">
+          News Reader · phiên bản {Constants.expoConfig?.version ?? '1.0.0'}
+        </Text>
       </ScrollView>
     </YStack>
   )
