@@ -52,7 +52,7 @@ export default function SettingsScreen() {
           <Text fontSize="xs" color="color-10" textTransform="uppercase">
             Xem trước
           </Text>
-          <Text style={{ fontSize, lineHeight: Math.round(fontSize * 1.6) }}>
+          <Text fontSize={fontSize} lineHeight={1.6}>
             Đọc báo nhanh, gọn, ở một nơi. Cỡ chữ này sẽ dùng cho nội dung bài viết.
           </Text>
         </YStack>
