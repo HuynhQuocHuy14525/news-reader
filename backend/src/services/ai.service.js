@@ -2,7 +2,9 @@ import { ApiError, GoogleGenAI } from '@google/genai'
 
 // Gọi Gemini (Google). Khóa chỉ nằm trong backend/.env (AI_API_KEY), app không bao giờ thấy khóa.
 // Đổi model bằng biến AI_MODEL trong .env nếu cần, không phải sửa code.
-const DEFAULT_MODEL = 'gemini-3.8-flash'
+// Bản "lite": nhanh, ít bị quá tải ở gói miễn phí, đủ tốt cho tóm tắt và hỏi đáp về một bài báo.
+// (Lúc thử, các bản flash lớn hơn hay báo 503 quá tải / 504 hết giờ.)
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
 // Gemini (nhất là gói miễn phí) hay báo quá tải tạm thời (503/429): tự thử lại tối đa 3 lần,
 // chờ 1 giây rồi 2 giây. 3 lần x 12 giây + thời gian chờ vẫn nằm trong 40 giây app chờ (docs/api.md)
 const TIMEOUT_MS = 12_000
