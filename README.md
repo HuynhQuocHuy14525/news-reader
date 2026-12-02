@@ -66,7 +66,7 @@ Tiện ích thêm khi đọc bài:
 | 5 | Build & phân phối qua internet | EAS Build ra APK, gửi link/QR để tải | `mobile/eas.json` | ✅ |
 | 6 | AI basic | Tóm tắt bài, hỏi đáp về bài (gọi qua backend) | `mobile/src/features/ai/`, `backend/` | ✅ |
 | 7 | Redux Toolkit hoặc TanStack Query | TanStack Query: cache tin, kéo làm mới, cuộn vô hạn | `mobile/src/services/query-client.ts`, `mobile/src/features/*/` | ✅ |
-| 8 | Chạy trên thiết bị thật | Expo Go trên Android, cài APK | — | ⬜ |
+| 8 | Chạy trên thiết bị thật | Expo Go trên Android, cài APK | — | ✅ |
 | 9 | Responsive (xoay ngang, tablet, iPad) | Cho phép xoay ngang, hỗ trợ iPad; màn hình rộng hiện lưới nhiều cột và chia đôi danh sách/chi tiết | `mobile/app.json`, `mobile/src/hooks/use-responsive.ts` | ✅ |
 | 10 | Animation basic | Card hiện dần, skeleton khi tải, hiệu ứng nút lưu bài | `mobile/src/components/`, `mobile/src/features/news/` | ✅ |
 | 11 | TamaGUI | `TamaguiProvider` bọc toàn app, mọi màn hình dùng component Tamagui | `mobile/tamagui.config.ts`, `mobile/src/app/_layout.tsx` | ✅ |
@@ -178,7 +178,7 @@ Profile `preview` trong `mobile/eas.json` đã cấu hình build ra APK. Trướ
 
 **Backend đã deploy:** https://news-reader-backend-itbi.onrender.com/api (gói miễn phí của Render, sau 15 phút không dùng sẽ ngủ, lần gọi đầu mất khoảng 50 giây).
 
-**Link tải APK:** https://expo.dev/accounts/huynhquochuy/projects/news-reader/builds/5489386f-0f19-46d9-87d1-dd47e0a9d817 (mở trên điện thoại, bấm **Install**; hoặc quét mã QR trên trang bằng camera)
+**Link tải APK:** https://expo.dev/accounts/huynhquochuy/projects/news-reader/builds/531ee541-5c41-4efa-a6df-291a5b12b798 (mở trên điện thoại, bấm **Install**; hoặc quét mã QR trên trang bằng camera)
 
 ## Quy ước làm việc nhóm
 
